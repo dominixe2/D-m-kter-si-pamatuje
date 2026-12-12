@@ -34,6 +34,18 @@ jobs:
           printf '%s\\n' '<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head><body><p>Načítám hru…</p></body></html>' > www/index.html
       - name: Generate Android project
         run: npx cap add android
+      - name: Set immersive landscape orientation
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          manifest = Path('android/app/src/main/AndroidManifest.xml')
+          source = manifest.read_text()
+          activity = 'android:name=".MainActivity"'
+          if activity not in source:
+              raise SystemExit('MainActivity declaration not found in AndroidManifest.xml')
+          source = source.replace(activity, activity + ' android:screenOrientation="landscape"', 1)
+          manifest.write_text(source)
+          PY
       - name: Sync Capacitor
         run: npx cap sync android
       - name: Build debug APK
