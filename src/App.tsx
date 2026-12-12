@@ -371,6 +371,7 @@ function App() {
       const raw = localStorage.getItem('dum-save-v1');
       if (raw) {
         const d = JSON.parse(raw);
+        setStarted(d.started === true || (d.started === undefined && ((d.inventory || []).length > 0 || (d.seen || []).length > 0 || (d.visited || []).length > 1 || d.drawerSolved || d.panelSolved)));
         setSceneId(d.sceneId || 'hall');
         setInventory(
           (d.inventory || []).map((id: string) => items[id]).filter(Boolean)
@@ -394,6 +395,7 @@ function App() {
     localStorage.setItem(
       'dum-save-v1',
       JSON.stringify({
+        started,
         sceneId,
         inventory: inventory.map(i => i.id),
         seen,
@@ -406,6 +408,7 @@ function App() {
       })
     );
   }, [
+    started,
     sceneId,
     inventory,
     seen,
@@ -438,7 +441,7 @@ function App() {
     let oscillators: OscillatorNode[] = [];
     let timer: number | undefined;
     try {
-      ctx = audioRef.current || new AudioContext();
+      ctx = audioRef.current && audioRef.current.state !== 'closed' ? audioRef.current : new AudioContext();
       audioRef.current = ctx;
       void ctx.resume();
       const master = ctx.createGain();
@@ -481,14 +484,17 @@ function App() {
     return () => {
       if (timer !== undefined) window.clearInterval(timer);
       oscillators.forEach(osc => { try { osc.stop(); } catch { /* already stopped */ } });
-      if (ctx && ctx.state !== 'closed') void ctx.close();
+      if (ctx && ctx.state !== 'closed') {
+        void ctx.close();
+        if (audioRef.current === ctx) audioRef.current = null;
+      }
     };
   }, [started, muted, fracture]);
 
   const playTone = (freq = 58, duration = 1.1) => {
     if (muted) return;
     try {
-      const ctx = audioRef.current || new AudioContext();
+      const ctx = audioRef.current && audioRef.current.state !== 'closed' ? audioRef.current : new AudioContext();
       audioRef.current = ctx;
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
