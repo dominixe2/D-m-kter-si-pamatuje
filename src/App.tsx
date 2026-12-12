@@ -18,7 +18,9 @@ import {
   Zap,
   CassetteTape,
   DoorOpen,
+  Sparkles,
 } from 'lucide-react';
+import { api } from '@appdeploy/client';
 
 type Item = { id: string; name: string; icon: string; desc: string };
 type Hotspot = {
@@ -195,8 +197,7 @@ const scenes: Scene[] = [
         w: 25,
         h: 30,
         text: 'Uvnitř leží panenka s tvým obličejem. Její ústa se pohybují: „Už jsi tu byl. Jen sis to nechal vzít.“',
-        scare: true,
-      },
+        scare: true,      },
       {
         id: 'wall',
         label: 'Dětská kresba',
@@ -337,6 +338,9 @@ function App() {
   const [switches, setSwitches] = useState([false, false, false]);
   const [switchStep, setSwitchStep] = useState(0);
   const [showJournal, setShowJournal] = useState(false);
+  const [aiMode, setAiMode] = useState<'master' | 'journal' | null>(null);
+  const [aiReply, setAiReply] = useState('');
+  const [aiBusy, setAiBusy] = useState(false);
   const [muted, setMuted] = useState(true);
   const [scare, setScare] = useState(false);
   const [ending, setEnding] = useState(false);
@@ -392,8 +396,7 @@ function App() {
   }, []);
 
   useEffect(() => {
-    localStorage.setItem(
-      'dum-save-v1',
+    localStorage.setItem(      'dum-save-v1',
       JSON.stringify({
         started,
         sceneId,
@@ -592,8 +595,7 @@ function App() {
           'Zamčeno',
           'Klíčová dírka je plná černé tekutiny. Potřebuješ klíč.'
         );
-      return;
-    }
+      return;    }
     if (h.id === 'drawer') {
       if (drawerSolved) {
         speak('Zásuvka', 'Uvnitř zůstala jen panenka bez očí.');
@@ -718,6 +720,34 @@ function App() {
       );
     }
   };
+  const requestAi = async (mode: 'master' | 'journal') => {
+    setAiMode(mode);
+    setAiBusy(true);
+    setAiReply('');
+    try {
+      const response = await api.post('/api/story-guide', {
+        mode,
+        scene: current.title,
+        atmosphere: current.atmosphere,
+        inventory: inventory.map(item => item.name),
+        clues: seen,
+        visited: visited.map(id => scenes.find(scene => scene.id === id)?.title || id),
+        fracture: fractureLabels[fracture],
+        recentObservation: dialog || message,
+        choices: choices.slice(-6),
+        endingsFound: discoveredEndings.length,
+      });
+      const generated = response.data?.text;
+      setAiReply(typeof generated === 'string' && generated.trim()
+        ? generated.trim()
+        : 'Dům tentokrát mlčí. Zkus to znovu.');
+    } catch {
+      setAiReply('Spojení s vypravěčem se přerušilo. Tvoje uložená hra je v bezpečí. Zkus požádat znovu.');
+    } finally {
+      setAiBusy(false);
+    }
+  };
+
   const chooseEnding = (id: string) => {
     setEndingId(id);
     setDiscoveredEndings(old => old.includes(id) ? old : [...old, id]);
@@ -764,8 +794,7 @@ function App() {
         <div className="title-copy">
           <div className="eyebrow">
             PSYCHOLOGICKÁ HOROROVÁ DETEKTIVNÍ ADVENTURA
-          </div>
-          <h1>
+          </div>          <h1>
             DŮM, KTERÝ
             <br />
             <em>SI PAMATUJE</em>
@@ -801,6 +830,10 @@ function App() {
           <button title="Deník" onClick={() => setShowJournal(true)}>
             <BookOpen size={17} />
             <span>DENÍK</span>
+          </button>
+          <button title="AI Game Master" onClick={() => void requestAi('master')}>
+            <Sparkles size={17} />
+            <span>VYPRAVĚČ</span>
           </button>
           <button title="Zvuk" onClick={() => setMuted(v => !v)}>
             {muted ? <VolumeX size={17} /> : <Volume2 size={17} />}
@@ -960,8 +993,7 @@ function App() {
       </section>
 
       {dialog && (
-        <div
-          className="dialog-shade"
+        <div          className="dialog-shade"
           onClick={() => {
             setDialog('');
             setDialogTitle('');
@@ -1047,6 +1079,50 @@ function App() {
           </div>
         </div>
       )}
+      {aiMode && (
+        <div
+          className="dialog-shade"
+          onClick={() => setAiMode(null)}
+          style={{ zIndex: 30 }}
+        >
+          <section
+            className="dialog-card"
+            onClick={event => event.stopPropagation()}
+            style={{ width: 'min(620px, 92vw)', maxHeight: '82svh', overflowY: 'auto' }}
+            aria-live="polite"
+          >
+            <button className="close-dialog" onClick={() => setAiMode(null)} aria-label="Zavřít AI panel">
+              <X size={18} />
+            </button>
+            <div className="dialog-kicker">NEZNÁMÝ HLAS · 03:17</div>
+            <h3>{aiMode === 'master' ? 'AI GAME MASTER' : 'INTELIGENTNÍ DETEKTIVNÍ DENÍK'}</h3>
+            <p style={{ whiteSpace: 'pre-wrap', lineHeight: 1.8 }}>
+              {aiBusy
+                ? 'Dům skládá tvoje stopy dohromady…'
+                : aiReply || 'Zatím tu není žádný nový záznam.'}
+            </p>
+            <div className="found-item" style={{ marginTop: 18 }}>
+              <span><Sparkles size={20} /></span>
+              <div>
+                <b>{aiMode === 'master' ? 'ŽIVÝ VYPRAVĚČ' : 'ANALÝZA DŮKAZŮ'}</b>
+                <small>
+                  {aiMode === 'master'
+                    ? 'Reaguje na aktuální místnost, nalezené předměty, rozhodnutí a narušení paměti. Nemění ani nepřeskakuje herní hádanky.'
+                    : 'Spojuje pouze objevené stopy a nabídne kontextovou nápovědu bez automatického prozrazení řešení.'}
+                </small>
+              </div>
+            </div>
+            <button
+              className="primary"
+              disabled={aiBusy}
+              onClick={() => void requestAi(aiMode)}
+              style={{ marginTop: 16, opacity: aiBusy ? 0.6 : 1 }}
+            >
+              {aiBusy ? 'VYPRAVĚČ PŘEMÝŠLÍ…' : 'ZKUSIT ZNOVU'}
+            </button>
+          </section>
+        </div>
+      )}
       {showJournal && (
         <div className="journal-shade" onClick={() => setShowJournal(false)}>
           <aside className="journal" onClick={e => e.stopPropagation()}>
@@ -1080,6 +1156,13 @@ function App() {
             <div className="journal-progress">
               PROZKOUMÁNO {visited.length}/5 MÍSTNOSTÍ
             </div>
+            <button
+              className="primary"
+              style={{ marginTop: 18, width: '100%' }}
+              onClick={() => void requestAi('journal')}
+            >
+              <Sparkles size={15} /> ANALYZOVAT STOPY S AI
+            </button>
           </aside>
         </div>
       )}
@@ -1109,8 +1192,7 @@ function App() {
               </>
             ) : (
               <>
-                <h2>NEBYL JSI<br /><em>POZVÁN.</em></h2>
-                <p>Na pásce je slyšet tvůj hlas. Říká datum, které ještě nenastalo. Teď se rozhodni. Každá volba zavře jednu cestu a otevře jinou.</p>
+                <h2>NEBYL JSI<br /><em>POZVÁN.</em></h2>                <p>Na pásce je slyšet tvůj hlas. Říká datum, které ještě nenastalo. Teď se rozhodni. Každá volba zavře jednu cestu a otevře jinou.</p>
                 <div className="ending-choices">
                   <button className="primary" onClick={() => chooseEnding('leave')}>ODEJÍT A NEOTÁČET SE</button>
                   <button className="primary" onClick={() => chooseEnding('remember')}>PŘIJMOUT VZPOMÍNKU</button>
