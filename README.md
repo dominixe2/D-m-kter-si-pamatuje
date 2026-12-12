@@ -39,6 +39,18 @@ Rozehraná hra se automaticky ukládá do localStorage tohoto prohlížeče a po
 - Lucide React
 - Původní procedurálně generovaný ambientní zvuk přes Web Audio API
 
+## AI funkce
+
+- **AI Game Master** vytváří české atmosférické reakce podle místnosti, inventáře, stop a voleb.
+- **AI detektivní deník** odděluje nalezená fakta od hypotéz a nabídne nápovědu podle aktuálního postupu.
+- AI funkce potřebují internetové připojení a běží přes AppDeploy backend. Hráčská data se posílají jen jako omezený kontext aktuální hry.
+
+## Android APK
+
+GitHub Actions workflow **Build Android APK** vytvoří instalovatelnou debug APK. Po dokončení otevři v repozitáři **Actions → Build Android APK → poslední úspěšný běh → Artifacts** a stáhni archiv `dum-ktery-si-pamatuje-android-apk`.
+
+APK je Android obal nad živou webovou verzí hry, proto při hraní vyžaduje internetové připojení. Herní postup se ukládá lokálně v zařízení.
+
 ## Testy
 
-End-to-end scénáře jsou v `tests/tests.json`: základní průchod, datová hádanka, elektrický rozvaděč, mobilní obnovení postupu a dokončení kapitoly.
+End-to-end scénáře jsou v `tests/tests.json`: základní průchod, datová hádanka, elektrický rozvaděč, obě AI funkce na mobilu a tři zakončení.
