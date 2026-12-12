@@ -1,0 +1,65 @@
+[
+  {
+    "name": "Začít hru, sebrat klíč a vstoupit do chodby",
+    "sanity": true,
+    "viewport": "desktop",
+    "covers": [
+      "start game",
+      "clickable scene hotspots",
+      "inventory pickup",
+      "scene navigation"
+    ],
+    "description": "Ověří hlavní herní smyčku od úvodní obrazovky přes nalezení klíče až po přechod do další lokace.",
+    "steps": [
+      "Spusť hru tlačítkem VSTOUPIT DO DOMU",
+      "Klikni na Starý kabát ve vstupní hale",
+      "Zavři dialog a přejdi šipkou doprava do chodby"
+    ],
+    "expected": "V inventáři je Rezavý klíč a zobrazí se chodba s interaktivními hotspoty."
+  },
+  {
+    "name": "Vyřešit datum a získat přívěsek",
+    "viewport": "desktop",
+    "covers": ["date puzzle validation", "puzzle reward", "item collection"],
+    "description": "Ověří, že hádanka přijme správné datum z příběhové stopy a odmění hráče klíčovým předmětem.",
+    "steps": [
+      "Vstup do pokoje 13 s klíčem",
+      "Klikni na dětskou kresbu a poté na zamčenou zásuvku",
+      "Zadej kód 2710 a potvrď"
+    ],
+    "expected": "Zásuvka se otevře a do inventáře se přidá Stříbrný přívěsek."
+  },
+  {
+    "name": "Obnovit proud a odemknout závěrečnou místnost",
+    "viewport": "desktop",
+    "covers": [
+      "basement access",
+      "fuse collection",
+      "electrical puzzle",
+      "mirror room progression"
+    ],
+    "description": "Ověří přístup do sklepa, sběr pojistky, zapojení rozvaděče a odemčení zrcadlového pokoje.",
+    "steps": [
+      "Vyřeš zásuvku v pokoji 13",
+      "Ve sklepě seber pojistku",
+      "Otevři rozvaděč, zapni PAMĚŤ, HLAS a TĚLO a potvrď"
+    ],
+    "expected": "Proud se obnoví a další přechod vede do zrcadlového pokoje."
+  },
+  {
+    "name": "Uložit a obnovit herní postup na mobilu",
+    "viewport": "mobile",
+    "covers": [
+      "mobile responsive controls",
+      "autosave persistence",
+      "journal access"
+    ],
+    "description": "Ověří mobilní rozvržení, deník a obnovení postupu po opětovném načtení.",
+    "steps": [
+      "Spusť hru na mobilním rozlišení",
+      "Otevři Deník a zavři jej",
+      "Obnov stránku"
+    ],
+    "expected": "Hra se zobrazí bez horizontálního přetečení a obnoví poslední uloženou místnost a inventář."
+  }
+]
