@@ -197,7 +197,8 @@ const scenes: Scene[] = [
         w: 25,
         h: 30,
         text: 'Uvnitř leží panenka s tvým obličejem. Její ústa se pohybují: „Už jsi tu byl. Jen sis to nechal vzít.“',
-        scare: true,      },
+        scare: true,
+      },
       {
         id: 'wall',
         label: 'Dětská kresba',
@@ -396,7 +397,8 @@ function App() {
   }, []);
 
   useEffect(() => {
-    localStorage.setItem(      'dum-save-v1',
+    localStorage.setItem(
+      'dum-save-v1',
       JSON.stringify({
         started,
         sceneId,
@@ -595,7 +597,8 @@ function App() {
           'Zamčeno',
           'Klíčová dírka je plná černé tekutiny. Potřebuješ klíč.'
         );
-      return;    }
+      return;
+    }
     if (h.id === 'drawer') {
       if (drawerSolved) {
         speak('Zásuvka', 'Uvnitř zůstala jen panenka bez očí.');
@@ -794,7 +797,8 @@ function App() {
         <div className="title-copy">
           <div className="eyebrow">
             PSYCHOLOGICKÁ HOROROVÁ DETEKTIVNÍ ADVENTURA
-          </div>          <h1>
+          </div>
+          <h1>
             DŮM, KTERÝ
             <br />
             <em>SI PAMATUJE</em>
@@ -993,7 +997,8 @@ function App() {
       </section>
 
       {dialog && (
-        <div          className="dialog-shade"
+        <div
+          className="dialog-shade"
           onClick={() => {
             setDialog('');
             setDialogTitle('');
@@ -1192,7 +1197,8 @@ function App() {
               </>
             ) : (
               <>
-                <h2>NEBYL JSI<br /><em>POZVÁN.</em></h2>                <p>Na pásce je slyšet tvůj hlas. Říká datum, které ještě nenastalo. Teď se rozhodni. Každá volba zavře jednu cestu a otevře jinou.</p>
+                <h2>NEBYL JSI<br /><em>POZVÁN.</em></h2>
+                <p>Na pásce je slyšet tvůj hlas. Říká datum, které ještě nenastalo. Teď se rozhodni. Každá volba zavře jednu cestu a otevře jinou.</p>
                 <div className="ending-choices">
                   <button className="primary" onClick={() => chooseEnding('leave')}>ODEJÍT A NEOTÁČET SE</button>
                   <button className="primary" onClick={() => chooseEnding('remember')}>PŘIJMOUT VZPOMÍNKU</button>
