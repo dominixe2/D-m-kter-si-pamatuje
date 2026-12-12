@@ -26,11 +26,12 @@
       "item collection",
       "invalid puzzle feedback"
     ],
-    "description": "Ověří správné datum z příběhové stopy, odmítnutí chybného kódu a získání klíčového předmětu.",
+    "description": "Ověří samostatný průchod od začátku hry přes zamčené dveře až po úspěšné vyřešení datové hádanky.",
     "steps": [
-      "Vstup do pokoje 13 s klíčem",
-      "Klikni na dětskou kresbu a poté na zamčenou zásuvku",
-      "Zadej chybný kód 0000 a ověř chybovou odezvu",
+      "Spusť hru a seber Rezavý klíč ze Starého kabátu",
+      "Přejdi do chodby a klikni na Dveře 13",
+      "V pokoji 13 klikni na Dětskou kresbu a poté na Zamčenou zásuvku",
+      "Zadej chybný kód 0000 a potvrď; zásuvka zůstane zamčená",
       "Znovu otevři zásuvku, zadej kód 2710 a potvrď"
     ],
     "expected": "Chybný kód zásuvku neotevře; správný kód 2710 ji otevře a do inventáře přidá Stříbrný přívěsek."
@@ -44,12 +45,14 @@
       "electrical puzzle",
       "mirror room progression"
     ],
-    "description": "Ověří přístup do sklepa, sběr pojistky, správné pořadí okruhů a odemčení zrcadlového pokoje.",
+    "description": "Ověří celý samostatný postup od začátku hry přes datovou hádanku až po obnovení proudu a vstup do zrcadlového pokoje.",
     "steps": [
-      "Vyřeš zásuvku v pokoji 13",
-      "Ve sklepě seber pojistku",
-      "Otevři rozvaděč, zapni PAMĚŤ, HLAS a TĚLO v tomto pořadí a potvrď",
-      "Přejdi do zrcadlového pokoje"
+      "Spusť hru, seber Rezavý klíč a vstup do chodby",
+      "Otevři Dveře 13, v pokoji klikni na Zamčenou zásuvku a zadej 2710",
+      "Přejdi šipkou doprava do sklepa a seber Pojistku z Police",
+      "Klikni na Elektrický rozvaděč",
+      "Zapni PAMĚŤ, HLAS a TĚLO v tomto pořadí a potvrď",
+      "Přejdi šipkou doprava do zrcadlového pokoje"
     ],
     "expected": "Proud se obnoví a hráč může vstoupit do zrcadlového pokoje."
   },
@@ -62,14 +65,13 @@
       "journal access",
       "resume saved game"
     ],
-    "description": "Ověří mobilní rozvržení, deník a obnovení rozehrané hry po opětovném načtení.",
+    "description": "Ověří mobilní rozvržení, deník a automatické obnovení rozehrané hry po opětovném načtení.",
     "steps": [
       "Spusť hru na mobilním rozlišení",
       "Seber Rezavý klíč a otevři Deník",
-      "Obnov stránku",
-      "Na úvodní obrazovce zvol VSTOUPIT DO DOMU"
+      "Obnov stránku"
     ],
-    "expected": "Hra se zobrazí bez horizontálního přetečení a po pokračování obnoví poslední uloženou místnost, inventář i postup."
+    "expected": "Hra se po obnovení otevře přímo v rozehrané místnosti, inventář obsahuje Rezavý klíč a rozhraní nemá horizontální přetečení."
   },
   {
     "name": "Dokončit kapitolu a uložit objevený konec",
@@ -83,7 +85,7 @@
     ],
     "description": "Ověří celý průchod od vstupní haly přes obě hádanky až po výběr jednoho ze tří zakončení a návrat do hry.",
     "steps": [
-      "Seber klíč v hale a vstup do chodby a pokoje 13",
+      "Spusť hru, seber klíč v hale a vstup do chodby a pokoje 13",
       "Vyřeš zásuvku kódem 2710 a vezmi přívěsek",
       "Vstup do sklepa, seber pojistku a obnov proud správným pořadím okruhů",
       "Přejdi do zrcadlového pokoje a klikni na přívěsek ve středu místnosti",
