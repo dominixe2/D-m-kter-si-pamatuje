@@ -1,6 +1,6 @@
 # Dům, který si pamatuje — Kapitola I: 03:17
 
-Samostatná hororová point-and-click hra v češtině.
+Psychologická hororová detektivní adventura v češtině. Prozkoumávej dům, sbírej důkazy, řeš hádanky a odhal tři možné konce.
 
 ## Spuštění lokálně
 
@@ -11,21 +11,34 @@ npm install
 npm run dev
 ```
 
-Produkční sestavení:
+Produkční sestavení a lokální náhled:
 
 ```bash
 npm run build
 npm run preview
 ```
 
+## Ovládání a průchod
+
+- Spusť kapitolu tlačítkem **Vstoupit do domu**.
+- Klikáním na označené hotspoty prozkoumávej místnosti a sbírej předměty.
+- Mezi místnostmi se pohybuj šipkami nebo dveřmi v prostředí.
+- Otevři **Deník** pro nalezené stopy a příběhové poznámky.
+- Hádanka v pokoji 13 používá datum z dětské kresby: **2710**.
+- Ve sklepě vlož pojistku a zapni okruhy v pořadí **Paměť → Hlas → Tělo**.
+- V zrcadlovém pokoji použij stříbrný přívěsek a vyber jedno ze tří zakončení.
+
+## Ukládání
+
+Rozehraná hra se automaticky ukládá do localStorage tohoto prohlížeče a po obnovení stránky se vrátí do poslední rozehrané místnosti. Objevené konce se ukládají samostatně. Uložený postup je lokální pro konkrétní prohlížeč a zařízení.
+
 ## Technologie
 
 - React 19 + TypeScript
-- Vite
+- Vite 8
 - Lucide React
+- Původní procedurálně generovaný ambientní zvuk přes Web Audio API
 
-Herní postup a objevené konce se ukládají do localStorage prohlížeče.
+## Testy
 
-## Zdroj
-
-Tento repozitář obsahuje export zdrojových souborů z nasazené aplikace AppDeploy.
+End-to-end scénáře jsou v `tests/tests.json`: základní průchod, datová hádanka, elektrický rozvaděč, mobilní obnovení postupu a dokončení kapitoly.
